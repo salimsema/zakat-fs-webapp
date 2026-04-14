@@ -1,0 +1,35 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: zakat-app
+  datasource:
+    url: jdbc:mysql://mysql:3306/${MYSQL_DATABASE:zakat_db}?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${MYSQL_USER:zakat_user}
+    password: ${MYSQL_PASSWORD:zakat_pass}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+    open-in-view: false
+
+app:
+  nisab:
+    gold-price-per-gram: ${NISAB_GOLD_PRICE_PER_GRAM:65.00}
+  jwt:
+    secret: ${JWT_SECRET:defaultSecretKeyForDevelopmentChangeInProduction256bit}
+    expiration-ms: 86400000
+
+logging:
+  level:
+    com.zakat.app: DEBUG
+    org.springframework.security: DEBUG
+    org.springframework.web: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE

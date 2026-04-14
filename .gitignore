@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+target/
+*.class
+*.jar
+*.log
+.env
+.env.local
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+temp-repo/
